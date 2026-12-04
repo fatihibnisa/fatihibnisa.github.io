@@ -140,6 +140,11 @@ h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);font-weight:800;l
 .p-sado{--acc:#f43f6e;--accText:#fff;--bgb:radial-gradient(700px 500px at 0% 0%,rgba(244,63,110,.35),transparent 60%),linear-gradient(135deg,#2a0f1a,#170a12)}
 .p-ml{--acc:#a3e635;--bgb:radial-gradient(700px 500px at 100% 100%,rgba(239,68,68,.25),transparent 60%),radial-gradient(700px 500px at 0% 0%,rgba(59,130,246,.30),transparent 60%),#0a0f1c}
 
+.p-churn{--acc:#e879f9;--bgb:radial-gradient(700px 500px at 100% 0%,rgba(232,121,249,.28),transparent 60%),linear-gradient(135deg,#1d0f33,#120a22)}
+.p-energy{--acc:#fbbf24;--bgb:radial-gradient(700px 500px at 0% 0%,rgba(251,191,36,.20),transparent 60%),linear-gradient(135deg,#0b1526,#070d18)}
+.p-sintez{--acc:#a78bfa;--bgb:radial-gradient(700px 500px at 0% 100%,rgba(236,72,153,.22),transparent 60%),linear-gradient(135deg,#1a1236,#100b20)}
+.p-seyf{--acc:#2dd4bf;--bgb:radial-gradient(700px 500px at 100% 100%,rgba(14,165,233,.25),transparent 60%),linear-gradient(135deg,#0b2a2a,#071819)}
+
 /* ko'nikmalar */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .skill{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;transition:.3s}
@@ -274,7 +279,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   </header>
 
   <div class="stats rv">
-    <div class="stat"><b data-n="5">0</b><span>yirik loyiha</span></div>
+    <div class="stat"><b data-n="9">0</b><span>yirik loyiha</span></div>
     <div class="stat"><b data-n="5">0</b><span>dasturlash tili</span></div>
     <div class="stat"><b data-n="12">0</b><span>Jupyter tahlil daftari</span></div>
     <div class="stat"><b data-n="100" data-s="%">0</b><span>eng yaxshi model aniqligi</span></div>
@@ -409,6 +414,98 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
       <div class="stage">
         <div class="sticker">Accuracy 100%</div>
         <div class="browser" style="background:#fff"><div class="bar"><i></i><i></i><i></i><em>Heart_Disease_Project.ipynb</em></div><img src="img/ml-heatmap.png" alt="Yurak kasalligi belgilari korrelyatsiya xaritasi"></div>
+      </div>
+    </article>
+
+    <!-- 6. ChurnGuard -->
+    <article class="banner p-churn flip rv">
+      <div class="num">06</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-chart"/></svg>Telekom · Machine Learning</span>
+        <h3 class="b-title">ChurnGuard</h3>
+        <p class="slogan">Ketmoqchi bo'lgan mijozni oldindan biling.</p>
+        <p class="b-desc">Telekommunikatsiya mijozlarining ketib qolishini bashorat qiluvchi model va veb-ilova.</p>
+        <ul class="feat">
+          <li>Har bir mijoz uchun xavf foizi va sabablari (SHAP)</li>
+          <li>Xavfli mijozlar ro'yxati va kampaniya foydasi hisobi</li>
+          <li>Yangi fayllarni avtomatik tozalab baholash</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>LightGBM</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>JavaScript</span></div>
+        <div class="metrics"><div><b>0.848</b><span>ROC-AUC</span></div><div><b>7 043</b><span>abonent</span></div><div><b>4</b><span>model taqqoslandi</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="https://github.com/fatihibnisa/telecom-churn" target="_blank" rel="noopener">GitHub'da ko'rish →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Churn AI</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>churnguard / dashboard</em></div><img src="img/telecom-churn.jpg" alt="ChurnGuard bosh sahifasi" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- 7. EnergoPrognoz -->
+    <article class="banner p-energy rv">
+      <div class="num">07</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-spark"/></svg>Energetika · Prognoz</span>
+        <h3 class="b-title">EnergoPrognoz</h3>
+        <p class="slogan">Cho'qqi yuklamadan bir kun oldin ogohlantirish.</p>
+        <p class="b-desc">Ob-havo va kalendar asosida elektr iste'molini soatlik, kunlik va haftalik prognozlash tizimi.</p>
+        <ul class="feat">
+          <li>LightGBM, XGBoost, LSTM va GRU taqqoslovi</li>
+          <li>Cho'qqi yuklama monitoringi va ogohlantirish</li>
+          <li>Yangi o'lchovlar kelganda avtomatik prognoz</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>LightGBM</span><span>PyTorch</span><span>LSTM · GRU</span><span>FastAPI</span></div>
+        <div class="metrics"><div><b>0.343</b><span>MAE, kW (1 soat)</span></div><div><b>2 mln+</b><span>o'lchov</span></div><div><b>3</b><span>gorizont</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="https://github.com/fatihibnisa/energy-forecast" target="_blank" rel="noopener">GitHub'da ko'rish →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">24 soat oldin</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>energoprognoz / monitoring</em></div><img src="img/energy-forecast.jpg" alt="EnergoPrognoz boshqaruv paneli" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- 8. SintezLab -->
+    <article class="banner p-sintez flip rv">
+      <div class="num">08</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-shield"/></svg>Maxfiylik · Generativ AI</span>
+        <h3 class="b-title">SintezLab</h3>
+        <p class="slogan">Ma'lumotni ulashing, odamlarni oshkor qilmang.</p>
+        <p class="b-desc">Jadvalning maxfiylikni saqlovchi sintetik nusxasini yaratadigan va sifat hamda maxfiylik hisobotini beradigan veb-ilova.</p>
+        <ul class="feat">
+          <li>Gauss kopulasi, CTGAN, TVAE va differensial maxfiylik</li>
+          <li>Identifikator ustunlarni avtomatik olib tashlash</li>
+          <li>O'xshashlik, foydalilik va qayta identifikatsiya xavfi hisoboti</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>PyTorch</span><span>NumPy</span><span>FastAPI</span><span>JavaScript</span></div>
+        <div class="metrics"><div><b>0.996</b><span>ustunlar o'xshashligi</span></div><div><b>4</b><span>generativ model</span></div><div><b>5</b><span>namuna jadval</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="https://github.com/fatihibnisa/sintezlab" target="_blank" rel="noopener">GitHub'da ko'rish →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Synthetic data</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>sintezlab / studio</em></div><img src="img/sintezlab.jpg" alt="SintezLab boshqaruv paneli" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- 9. MahallaSeyf -->
+    <article class="banner p-seyf rv">
+      <div class="num">09</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-lock"/></svg>Mahalla · Data Privacy</span>
+        <h3 class="b-title">MahallaSeyf</h3>
+        <p class="slogan">Mahalla ro'yxati kompyuterdan chiqmaydi, xulosa chiqadi.</p>
+        <p class="b-desc">Xonadonlar ro'yxatini internetsiz, maxfiylikni saqlagan holda tahlil qiluvchi tizim. Skrinshotlardagi ma'lumotlar to'liq sintetik.</p>
+        <ul class="feat">
+          <li>Shaxsiy ustunlarni avtomatik topib olib tashlash</li>
+          <li>Bandlik, kambag'allik va daromad bo'yicha izohli tavsiyalar</li>
+          <li>Ko'chalar xaritasi, simulyator, ish rejasi va oylik hisobot</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>pandas</span><span>FastAPI</span><span>k-anonimlik</span><span>JavaScript</span></div>
+        <div class="metrics"><div><b>11</b><span>bo'lim</span></div><div><b>0</b><span>internetga yuboriladigan ma'lumot</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="https://github.com/fatihibnisa/mahallaseyf" target="_blank" rel="noopener">GitHub'da ko'rish →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Offline</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>mahallaseyf / umumiy</em></div><img src="img/mahallaseyf.jpg" alt="MahallaSeyf umumiy ko'rinishi (sintetik ma'lumot)" loading="lazy"></div>
       </div>
     </article>
   </section>
