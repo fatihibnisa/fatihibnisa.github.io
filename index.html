@@ -204,6 +204,54 @@ footer{padding:30px 0 40px;color:var(--dim);font-size:14px;display:flex;justify-
 }
 @media (max-width:560px){.stats,.skills,.duo{grid-template-columns:1fr}.phone{width:38%}.banner .num{font-size:80px}}
 
+/* loyihalar 3x3 to'r */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3 .banner{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px 20px;margin:0;border-radius:22px;cursor:pointer}
+.grid3 .banner:hover,.grid3 .banner:focus-visible{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 26px 50px -28px var(--acc);outline:none;transition:transform .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.grid3 .stage{order:-1;min-height:0;margin:0}
+.grid3 .browser{transform:none!important;box-shadow:0 18px 36px -22px rgba(0,0,0,.8)}
+.grid3 .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.grid3 .duo{display:block}
+.grid3 .duo .browser~.browser,.grid3 .phone,.grid3 .sticker,.grid3 .b-desc,.grid3 .feat,.grid3 .techs,.grid3 .metrics,.grid3 .b-actions{display:none}
+.grid3 .banner .b-text{order:0}
+.grid3 .tag{font-size:11.5px;padding:5px 10px}
+.grid3 .b-title{font-size:21px;margin:12px 0 6px}
+.grid3 .slogan{font-size:14px;font-weight:600;color:rgba(255,255,255,.72);margin:0;line-height:1.45}
+.grid3 .banner .num{left:auto;right:16px;top:auto;bottom:8px;font-size:58px}
+/* ustiga olib borilganda to'lish chizig'i */
+.grid3 .banner::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.grid3 .banner.arming::after{width:100%;transition:width .5s linear}
+
+/* to'liq ekran */
+.fs{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .28s,transform .28s,visibility 0s .28s}
+.fs.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s,transform .28s}
+.fs .banner{min-height:100%;margin:0;border:0;border-radius:0;align-content:center;gap:48px;padding:76px max(76px,calc((100vw - 1360px)/2)) 56px}
+.fs .banner:not(.flip){grid-template-columns:1fr 1.3fr}
+.fs .banner.flip{grid-template-columns:1.3fr 1fr}
+.fs .stage{min-height:0}
+.fs .banner .num{top:70px}
+.fs-btn{position:fixed;z-index:101;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(10,12,22,.75);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);font:600 22px/1 var(--body);transition:background .2s}
+.fs-btn:hover{background:rgba(124,92,255,.85)}
+.fs-close{top:18px;right:24px}
+.fs-prev{left:14px;top:calc(50% - 23px)}
+.fs-next{right:14px;top:calc(50% - 23px)}
+body.fs-lock{overflow:hidden}
+@media (max-height:820px) and (min-width:981px){
+  .fs .banner{padding-top:34px;padding-bottom:28px}
+  .fs .b-title{font-size:36px;margin:10px 0 6px}
+  .fs .slogan{font-size:17px;margin-bottom:8px}
+  .fs .b-desc{font-size:14px;margin-bottom:12px}
+  .fs .feat{gap:5px;margin-bottom:14px}.fs .feat li{font-size:13.5px}
+  .fs .techs{margin-bottom:12px}.fs .metrics{margin-bottom:14px}.fs .metrics div b{font-size:22px}
+}
+@media (max-width:980px){
+  .hero{overflow:hidden;overflow:clip}
+  .grid3{grid-template-columns:1fr 1fr}
+  .fs .banner,.fs .banner:not(.flip),.fs .banner.flip{grid-template-columns:1fr;gap:26px;padding:80px 22px 90px}
+  .fs-prev,.fs-next{top:auto;bottom:12px}
+}
+@media (max-width:640px){.grid3{grid-template-columns:1fr}}
+
 /* ikonkalar */
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tag .i{width:15px;height:15px;color:var(--acc)}
@@ -296,9 +344,10 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   <section id="loyihalar">
     <div class="sec-head rv">
       <div><div class="kicker">// Loyihalar</div><h2>Kod yozaman,<br>muammo hal qilaman</h2></div>
-      <p>Har bir loyiha haqiqiy ehtiyojdan tug'ilgan: mahalla, shifoxona, shaxsiy rivojlanish va biznes.</p>
+      <p>Har bir loyiha haqiqiy ehtiyojdan tug'ilgan. Batafsil ko'rish uchun loyiha ustiga sichqonchani olib boring yoki bosing.</p>
     </div>
 
+    <div class="grid3" id="grid3">
     <!-- 1. Aqlli Mahalla -->
     <article class="banner p-mahalla rv">
       <div class="num">01</div>
@@ -508,6 +557,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
         <div class="browser"><div class="bar"><i></i><i></i><i></i><em>mahallaseyf / umumiy</em></div><img src="img/mahallaseyf.jpg" alt="MahallaSeyf umumiy ko'rinishi (sintetik ma'lumot)" loading="lazy"></div>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- KO'NIKMALAR -->
@@ -573,6 +623,13 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   <footer><span>© 2026 Jahongir Isayev</span><span>O'zbekistonda <svg class="i"><use href="#i-heart"/></svg> bilan yasalgan</span></footer>
 </div>
 
+<div class="fs" id="fs" role="dialog" aria-modal="true" aria-label="Loyiha tafsilotlari">
+  <button class="fs-btn fs-close" type="button" aria-label="Yopish">&#10005;</button>
+  <button class="fs-btn fs-prev" type="button" aria-label="Oldingi loyiha">&#8249;</button>
+  <button class="fs-btn fs-next" type="button" aria-label="Keyingi loyiha">&#8250;</button>
+  <div id="fsBody" style="height:100%"></div>
+</div>
+
 <script>
 // yozuv animatsiyasi
 const roles=["Sun'iy intellekt dasturchisi","Full-stack dasturchi","Data Science talabasi","Telegram bot ustasi"];
@@ -586,6 +643,45 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     (function f(now){t=Math.min(1,(now-st)/1400);b.textContent=Math.round(n*(1-Math.pow(1-t,3)))+s;if(t<1)requestAnimationFrame(f)})(st)});
   io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+// loyiha ustiga olib borilganda to'liq ekran
+const tiles=[...document.querySelectorAll('#grid3 .banner')],fs=document.getElementById('fs'),fsBody=document.getElementById('fsBody');
+const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let timer=null,armed=null,blocked=null,cur=-1,mx=-1,my=-1;
+function disarm(){clearTimeout(timer);if(armed)armed.classList.remove('arming');armed=null}
+function openFs(i){
+  disarm();cur=(i+tiles.length)%tiles.length;
+  const c=tiles[cur].cloneNode(true);
+  c.classList.remove('rv','on','arming');c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');
+  c.querySelectorAll('img').forEach(im=>im.loading='eager');
+  fsBody.replaceChildren(c);fs.scrollTop=0;fs.classList.add('open');document.body.classList.add('fs-lock');
+  setTimeout(()=>fs.querySelector('.fs-close').focus({preventScroll:true}),40);
+}
+function closeFs(){
+  if(!fs.classList.contains('open'))return;
+  fs.classList.remove('open');document.body.classList.remove('fs-lock');
+  // yopilgandan keyin sichqoncha ostidagi karta qayta ochilib ketmasin
+  const u=document.elementsFromPoint(mx,my).find(e=>e.matches('#grid3 .banner'));
+  blocked=u||null;
+}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('scroll',disarm,{passive:true});
+tiles.forEach((t,i)=>{
+  t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label',t.querySelector('.b-title').textContent+" — to'liq ko'rish");
+  t.addEventListener('pointermove',e=>{
+    if(!canHover||e.pointerType!=='mouse'||blocked===t||armed===t||fs.classList.contains('open'))return;
+    disarm();armed=t;t.classList.add('arming');timer=setTimeout(()=>openFs(i),500);
+  });
+  t.addEventListener('pointerleave',()=>{if(armed===t)disarm();if(blocked===t&&!fs.classList.contains('open'))blocked=null});
+  t.addEventListener('click',()=>openFs(i));
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFs(i)}});
+});
+fs.querySelector('.fs-close').addEventListener('click',closeFs);
+fs.querySelector('.fs-prev').addEventListener('click',()=>openFs(cur-1));
+fs.querySelector('.fs-next').addEventListener('click',()=>openFs(cur+1));
+addEventListener('keydown',e=>{
+  if(!fs.classList.contains('open'))return;
+  if(e.key==='Escape')closeFs();else if(e.key==='ArrowLeft')openFs(cur-1);else if(e.key==='ArrowRight')openFs(cur+1);
+});
 </script>
 </body>
 </html>
