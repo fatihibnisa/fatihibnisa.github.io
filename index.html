@@ -218,9 +218,6 @@ footer{padding:30px 0 40px;color:var(--dim);font-size:14px;display:flex;justify-
 .grid3 .b-title{font-size:21px;margin:12px 0 6px}
 .grid3 .slogan{font-size:14px;font-weight:600;color:rgba(255,255,255,.72);margin:0;line-height:1.45}
 .grid3 .banner .num{left:auto;right:16px;top:auto;bottom:8px;font-size:58px}
-/* ustiga olib borilganda to'lish chizig'i */
-.grid3 .banner::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
-.grid3 .banner.arming::after{width:100%;transition:width .5s linear}
 
 /* to'liq ekran */
 .fs{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .28s,transform .28s,visibility 0s .28s}
@@ -344,7 +341,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   <section id="loyihalar">
     <div class="sec-head rv">
       <div><div class="kicker">// Loyihalar</div><h2>Kod yozaman,<br>muammo hal qilaman</h2></div>
-      <p>Har bir loyiha haqiqiy ehtiyojdan tug'ilgan. Batafsil ko'rish uchun loyiha ustiga sichqonchani olib boring yoki bosing.</p>
+      <p>Har bir loyiha haqiqiy ehtiyojdan tug'ilgan. Batafsil ko'rish uchun loyihani bosing.</p>
     </div>
 
     <div class="grid3" id="grid3">
@@ -643,15 +640,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     (function f(now){t=Math.min(1,(now-st)/1400);b.textContent=Math.round(n*(1-Math.pow(1-t,3)))+s;if(t<1)requestAnimationFrame(f)})(st)});
   io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
-// loyiha ustiga olib borilganda to'liq ekran
+// loyiha bosilganda to'liq ekran
 const tiles=[...document.querySelectorAll('#grid3 .banner')],fs=document.getElementById('fs'),fsBody=document.getElementById('fsBody');
-const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
-let timer=null,armed=null,blocked=null,cur=-1,mx=-1,my=-1;
-function disarm(){clearTimeout(timer);if(armed)armed.classList.remove('arming');armed=null}
+let cur=-1;
 function openFs(i){
-  disarm();cur=(i+tiles.length)%tiles.length;
+  cur=(i+tiles.length)%tiles.length;
   const c=tiles[cur].cloneNode(true);
-  c.classList.remove('rv','on','arming');c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');
+  c.classList.remove('rv','on');c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');
   c.querySelectorAll('img').forEach(im=>im.loading='eager');
   fsBody.replaceChildren(c);fs.scrollTop=0;fs.classList.add('open');document.body.classList.add('fs-lock');
   setTimeout(()=>fs.querySelector('.fs-close').focus({preventScroll:true}),40);
@@ -659,19 +654,10 @@ function openFs(i){
 function closeFs(){
   if(!fs.classList.contains('open'))return;
   fs.classList.remove('open');document.body.classList.remove('fs-lock');
-  // yopilgandan keyin sichqoncha ostidagi karta qayta ochilib ketmasin
-  const u=document.elementsFromPoint(mx,my).find(e=>e.matches('#grid3 .banner'));
-  blocked=u||null;
+  if(tiles[cur])tiles[cur].focus({preventScroll:true});
 }
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
-addEventListener('scroll',disarm,{passive:true});
 tiles.forEach((t,i)=>{
   t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label',t.querySelector('.b-title').textContent+" — to'liq ko'rish");
-  t.addEventListener('pointermove',e=>{
-    if(!canHover||e.pointerType!=='mouse'||blocked===t||armed===t||fs.classList.contains('open'))return;
-    disarm();armed=t;t.classList.add('arming');timer=setTimeout(()=>openFs(i),500);
-  });
-  t.addEventListener('pointerleave',()=>{if(armed===t)disarm();if(blocked===t&&!fs.classList.contains('open'))blocked=null});
   t.addEventListener('click',()=>openFs(i));
   t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFs(i)}});
 });
