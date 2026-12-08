@@ -248,6 +248,21 @@ body.fs-lock{overflow:hidden}
   .fs-prev,.fs-next{top:auto;bottom:12px}
 }
 @media (max-width:640px){.grid3{grid-template-columns:1fr}}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.game{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:transform .3s,border-color .3s,box-shadow .3s}
+.game:hover,.game:focus-visible{transform:translateY(-6px);border-color:var(--g);box-shadow:0 26px 50px -28px var(--g);outline:none}
+.g-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.g-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.game:hover .g-img img{transform:scale(1.05)}
+.g-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65);font-weight:800;font-size:12px;color:var(--g)}
+.g-body{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;flex:1}
+.g-body h3{font-family:var(--display);font-size:21px;margin:0}
+.g-body p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)}
+.g-tags{display:flex;flex-wrap:wrap;gap:6px}
+.g-tags span{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:rgba(255,255,255,.75)}
+.g-play{margin-top:auto;align-self:flex-start;padding:9px 16px;border-radius:999px;background:var(--g);color:#0b0b12;font-weight:800;font-size:14px}
+@media (max-width:900px){.games{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.games{grid-template-columns:1fr}}
 
 /* ikonkalar */
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -291,7 +306,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   <nav><div class="nav-in">
     <a class="logo" href="#">Jahongir<b>.dev</b></a>
     <div class="nav-links">
-      <a href="#loyihalar">Loyihalar</a><a href="#konikmalar">Ko'nikmalar</a><a href="#haqimda">Haqimda</a><a href="#aloqa">Aloqa</a>
+      <a href="#loyihalar">Loyihalar</a><a href="#oyinlar">O'yinlar</a><a href="#konikmalar">Ko'nikmalar</a><a href="#haqimda">Haqimda</a><a href="#aloqa">Aloqa</a>
     </div>
     <a class="btn btn-main" href="https://github.com/fatihibnisa" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
@@ -554,6 +569,43 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
         <div class="browser"><div class="bar"><i></i><i></i><i></i><em>mahallaseyf / umumiy</em></div><img src="img/mahallaseyf.jpg" alt="MahallaSeyf umumiy ko'rinishi (sintetik ma'lumot)" loading="lazy"></div>
       </div>
     </article>
+    </div>
+  </section>
+
+  <!-- O'YINLARIM -->
+  <section id="oyinlar">
+    <div class="sec-head rv">
+      <div><div class="kicker">// O'yinlarim</div><h2>O'ynab ko'ring —<br>brauzerda, bepul</h2></div>
+      <p>O'zim yaratgan uchta o'yin. Telefon yoki kompyuterda darhol ochiladi, o'rnatish shart emas.</p>
+    </div>
+    <div class="games">
+      <a class="game rv" href="oyinlar/detektiv/" style="--g:#e0b84f">
+        <div class="g-img"><img src="oyinlar/detektiv/img/key_main.jpg" alt="IZ — detektiv o'yini" loading="lazy"><span class="g-badge">18+</span></div>
+        <div class="g-body">
+          <h3>IZ — detektiv</h3>
+          <p>O'zbekistondagi real jinoyatlarga o'xshash ishlarni tergov qiling: dalil yig'ing, laboratoriya va bazaga so'rov yuboring, ishni sudga topshiring.</p>
+          <div class="g-tags"><span>Har kuni 5 ta ish</span><span>Reyting</span><span>Jamoa + QR</span></div>
+          <span class="g-play">O'ynash →</span>
+        </div>
+      </a>
+      <a class="game rv" href="oyinlar/sirli/app/" style="--g:#a99cff">
+        <div class="g-img"><img src="oyinlar/sirli/fon_mahalla_tun.jpg" alt="Sirli davra" loading="lazy"></div>
+        <div class="g-body">
+          <h3>Sirli davra</h3>
+          <p>Do'stlar bilan rollarga bo'linib o'ynaladigan sirli o'yin: mahalla, maktab, ofis va universitet sahnalari, 16 xil rol.</p>
+          <div class="g-tags"><span>Ko'p o'yinchi</span><span>Rollar</span><span>Telegram</span></div>
+          <span class="g-play">O'ynash →</span>
+        </div>
+      </a>
+      <a class="game rv" href="oyinlar/" style="--g:#a3e635">
+        <div class="g-img"><img src="oyinlar/sirli/fon_univer.jpg" alt="Men Aqlliman!" loading="lazy"></div>
+        <div class="g-body">
+          <h3>Men Aqlliman!</h3>
+          <p>Bilimingizni sinovdan o'tkazadigan viktorina: savollarga javob bering, ochko to'plang, do'stlaringiz bilan bellashing.</p>
+          <div class="g-tags"><span>Viktorina</span><span>Bilim</span><span>Musobaqa</span></div>
+          <span class="g-play">O'ynash →</span>
+        </div>
+      </a>
     </div>
   </section>
 
