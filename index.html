@@ -144,6 +144,9 @@ h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);font-weight:800;l
 .p-energy{--acc:#fbbf24;--bgb:radial-gradient(700px 500px at 0% 0%,rgba(251,191,36,.20),transparent 60%),linear-gradient(135deg,#0b1526,#070d18)}
 .p-sintez{--acc:#a78bfa;--bgb:radial-gradient(700px 500px at 0% 100%,rgba(236,72,153,.22),transparent 60%),linear-gradient(135deg,#1a1236,#100b20)}
 .p-seyf{--acc:#2dd4bf;--bgb:radial-gradient(700px 500px at 100% 100%,rgba(14,165,233,.25),transparent 60%),linear-gradient(135deg,#0b2a2a,#071819)}
+.p-iz{--acc:#e0b84f;--bgb:radial-gradient(700px 500px at 100% 0%,rgba(224,184,79,.22),transparent 60%),linear-gradient(135deg,#1a1408,#0c0a10)}
+.p-sirli{--acc:#a99cff;--bgb:radial-gradient(700px 500px at 0% 0%,rgba(169,156,255,.30),transparent 60%),linear-gradient(135deg,#141033,#0a0a1c)}
+.p-aql{--acc:#a3e635;--bgb:radial-gradient(700px 500px at 100% 100%,rgba(163,230,53,.20),transparent 60%),linear-gradient(135deg,#0c1d14,#08110c)}
 
 /* ko'nikmalar */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -248,21 +251,6 @@ body.fs-lock{overflow:hidden}
   .fs-prev,.fs-next{top:auto;bottom:12px}
 }
 @media (max-width:640px){.grid3{grid-template-columns:1fr}}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.game{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:transform .3s,border-color .3s,box-shadow .3s}
-.game:hover,.game:focus-visible{transform:translateY(-6px);border-color:var(--g);box-shadow:0 26px 50px -28px var(--g);outline:none}
-.g-img{position:relative;aspect-ratio:16/10;overflow:hidden}
-.g-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.game:hover .g-img img{transform:scale(1.05)}
-.g-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65);font-weight:800;font-size:12px;color:var(--g)}
-.g-body{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;flex:1}
-.g-body h3{font-family:var(--display);font-size:21px;margin:0}
-.g-body p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)}
-.g-tags{display:flex;flex-wrap:wrap;gap:6px}
-.g-tags span{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:rgba(255,255,255,.75)}
-.g-play{margin-top:auto;align-self:flex-start;padding:9px 16px;border-radius:999px;background:var(--g);color:#0b0b12;font-weight:800;font-size:14px}
-@media (max-width:900px){.games{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.games{grid-template-columns:1fr}}
 
 /* ikonkalar */
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -306,7 +294,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   <nav><div class="nav-in">
     <a class="logo" href="#">Jahongir<b>.dev</b></a>
     <div class="nav-links">
-      <a href="#loyihalar">Loyihalar</a><a href="#oyinlar">O'yinlar</a><a href="#konikmalar">Ko'nikmalar</a><a href="#haqimda">Haqimda</a><a href="#aloqa">Aloqa</a>
+      <a href="#loyihalar">Loyihalar</a><a href="#konikmalar">Ko'nikmalar</a><a href="#haqimda">Haqimda</a><a href="#aloqa">Aloqa</a>
     </div>
     <a class="btn btn-main" href="https://github.com/fatihibnisa" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
@@ -339,7 +327,7 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
   </header>
 
   <div class="stats rv">
-    <div class="stat"><b data-n="9">0</b><span>yirik loyiha</span></div>
+    <div class="stat"><b data-n="12">0</b><span>yirik loyiha</span></div>
     <div class="stat"><b data-n="5">0</b><span>dasturlash tili</span></div>
     <div class="stat"><b data-n="12">0</b><span>Jupyter tahlil daftari</span></div>
     <div class="stat"><b data-n="100" data-s="%">0</b><span>eng yaxshi model aniqligi</span></div>
@@ -569,45 +557,63 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
         <div class="browser"><div class="bar"><i></i><i></i><i></i><em>mahallaseyf / umumiy</em></div><img src="img/mahallaseyf.jpg" alt="MahallaSeyf umumiy ko'rinishi (sintetik ma'lumot)" loading="lazy"></div>
       </div>
     </article>
+    <!-- 10. IZ — detektiv -->
+    <article class="banner p-iz flip rv">
+      <div class="num">10</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-cpu"/></svg>O'yin · Detektiv · 18+</span>
+        <h3 class="b-title">IZ — detektiv</h3>
+        <p class="slogan">Har bir dalil — bir iz. Jinoyatchini toping, sud hukm chiqarsin.</p>
+        <p class="b-desc">O'zbekistondagi real jinoyatlarga o'xshash ishlar asosidagi tergov o'yini. O'yinchi sahnada dalil yig'adi, laboratoriya va bazaga so'rov yuboradi, ishni sudga topshiradi, sudya esa JK moddasini o'zi belgilaydi.</p>
+        <ul class="feat"><li>Har kuni 5 ta yangi ish va haftalik katta ish</li><li>Real vaqtli laboratoriya natijalari, pul bilan tezlashtirish</li><li>Sud: 3 ta urinish, unvonlar va ochkolar</li><li>Reyting, jamoa bo'lib o'ynash va QR taklif</li></ul>
+        <div class="techs"><span>JavaScript</span><span>Telegram Mini App</span><span>Cloudflare Workers</span><span>D1</span><span>Google Flow</span></div>
+        <div class="metrics"><div><b>13</b><span>sahna</span></div><div><b>230+</b><span>rasm</span></div><div><b>5</b><span>kunlik ish</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="oyinlar/detektiv/" target="_blank" rel="noopener" onclick="event.stopPropagation()">O'ynash →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Telegram bot</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>iz-detektiv / ish</em></div><img src="oyinlar/detektiv/img/key_main.jpg" alt="IZ detektiv o'yini" loading="lazy"></div>
+      </div>
+    </article>
+    <!-- 11. Sirli davra -->
+    <article class="banner p-sirli rv">
+      <div class="num">11</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-home"/></svg>O'yin · Ko'p o'yinchi</span>
+        <h3 class="b-title">Sirli davra</h3>
+        <p class="slogan">Kim kim ekanini bilmaysiz — davradagilarni fosh qiling.</p>
+        <p class="b-desc">Do'stlar bilan rollarga bo'linib o'ynaladigan ijtimoiy deduksiya o'yini. Mahalla, maktab, ofis va universitet sahnalari, har bir rol uchun alohida rasm va qobiliyat.</p>
+        <ul class="feat"><li>4 xil sahna: mahalla, maktab, ofis, universitet</li><li>16 xil rol va ularning skinlari</li><li>Telegram bot orqali xona ochish va do'st chaqirish</li><li>Do'kon, nishonlar va sun'iy intellekt o'yinchilar</li></ul>
+        <div class="techs"><span>JavaScript</span><span>Telegram Bot</span><span>Cloudflare Workers</span><span>Mini App</span></div>
+        <div class="metrics"><div><b>16</b><span>rol</span></div><div><b>4</b><span>sahna</span></div><div><b>24/7</b><span>bot</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="oyinlar/sirli/app/" target="_blank" rel="noopener" onclick="event.stopPropagation()">O'ynash →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Ko'p o'yinchi</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>sirli-davra / xona</em></div><img src="oyinlar/sirli/fon_mahalla_tun.jpg" alt="Sirli davra o'yini" loading="lazy"></div>
+      </div>
+    </article>
+    <!-- 12. Men Aqlliman! -->
+    <article class="banner p-aql flip rv">
+      <div class="num">12</div>
+      <div class="b-text">
+        <span class="tag"><svg class="i"><use href="#i-cpu"/></svg>O'yin · Viktorina</span>
+        <h3 class="b-title">Men Aqlliman!</h3>
+        <p class="slogan">Bilimingizni sinang — har bir to'g'ri javob ochko.</p>
+        <p class="b-desc">Turli fanlardan savollarga javob berib ochko to'playdigan viktorina o'yini. Avatarlar, stikerlar va do'stlar bilan bellashish.</p>
+        <ul class="feat"><li>Turli mavzulardagi savollar bazasi</li><li>Ochko, avatar va stikerlar</li><li>Do'stlar bilan bellashuv</li><li>Telefon va kompyuterda ishlaydi</li></ul>
+        <div class="techs"><span>JavaScript</span><span>Firebase</span><span>HTML/CSS</span></div>
+        <div class="metrics"><div><b>92+</b><span>savol</span></div><div><b>0</b><span>o'rnatish</span></div></div>
+        <div class="b-actions"><a class="btn btn-acc" href="oyinlar/" target="_blank" rel="noopener" onclick="event.stopPropagation()">O'ynash →</a></div>
+      </div>
+      <div class="stage">
+        <div class="sticker">Viktorina</div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><em>men-aqlliman / o'yin</em></div><img src="oyinlar/sirli/fon_univer.jpg" alt="Men Aqlliman o'yini" loading="lazy"></div>
+      </div>
+    </article>
     </div>
   </section>
 
-  <!-- O'YINLARIM -->
-  <section id="oyinlar">
-    <div class="sec-head rv">
-      <div><div class="kicker">// O'yinlarim</div><h2>O'ynab ko'ring —<br>brauzerda, bepul</h2></div>
-      <p>O'zim yaratgan uchta o'yin. Telefon yoki kompyuterda darhol ochiladi, o'rnatish shart emas.</p>
-    </div>
-    <div class="games">
-      <a class="game rv" href="oyinlar/detektiv/" style="--g:#e0b84f">
-        <div class="g-img"><img src="oyinlar/detektiv/img/key_main.jpg" alt="IZ — detektiv o'yini" loading="lazy"><span class="g-badge">18+</span></div>
-        <div class="g-body">
-          <h3>IZ — detektiv</h3>
-          <p>O'zbekistondagi real jinoyatlarga o'xshash ishlarni tergov qiling: dalil yig'ing, laboratoriya va bazaga so'rov yuboring, ishni sudga topshiring.</p>
-          <div class="g-tags"><span>Har kuni 5 ta ish</span><span>Reyting</span><span>Jamoa + QR</span></div>
-          <span class="g-play">O'ynash →</span>
-        </div>
-      </a>
-      <a class="game rv" href="oyinlar/sirli/app/" style="--g:#a99cff">
-        <div class="g-img"><img src="oyinlar/sirli/fon_mahalla_tun.jpg" alt="Sirli davra" loading="lazy"></div>
-        <div class="g-body">
-          <h3>Sirli davra</h3>
-          <p>Do'stlar bilan rollarga bo'linib o'ynaladigan sirli o'yin: mahalla, maktab, ofis va universitet sahnalari, 16 xil rol.</p>
-          <div class="g-tags"><span>Ko'p o'yinchi</span><span>Rollar</span><span>Telegram</span></div>
-          <span class="g-play">O'ynash →</span>
-        </div>
-      </a>
-      <a class="game rv" href="oyinlar/" style="--g:#a3e635">
-        <div class="g-img"><img src="oyinlar/sirli/fon_univer.jpg" alt="Men Aqlliman!" loading="lazy"></div>
-        <div class="g-body">
-          <h3>Men Aqlliman!</h3>
-          <p>Bilimingizni sinovdan o'tkazadigan viktorina: savollarga javob bering, ochko to'plang, do'stlaringiz bilan bellashing.</p>
-          <div class="g-tags"><span>Viktorina</span><span>Bilim</span><span>Musobaqa</span></div>
-          <span class="g-play">O'ynash →</span>
-        </div>
-      </a>
-    </div>
-  </section>
 
   <!-- KO'NIKMALAR -->
   <section id="konikmalar">
