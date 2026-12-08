@@ -7,7 +7,7 @@
 <meta name="description" content="Jahongir Isayev: sun'iy intellekt va full-stack dasturchi. Aqlli Mahalla, MedAssist, Hayot Tracker Pro va boshqa loyihalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Amiri+Quran&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07080f; --bg2:#0d0f1c; --card:#121527; --line:rgba(255,255,255,.08);
@@ -207,6 +207,61 @@ footer{padding:30px 0 40px;color:var(--dim);font-size:14px;display:flex;justify-
 }
 @media (max-width:560px){.stats,.skills,.duo{grid-template-columns:1fr}.phone{width:38%}.banner .num{font-size:80px}}
 
+/* ===== Sharh surasi 5–6 — qop-qora sahna ===== */
+.oyat{position:relative;isolation:isolate;overflow:hidden;background:#000;min-height:100vh;display:grid;align-items:center;padding:90px 0 70px;margin:40px 0 10px}
+.oyat::before,.oyat::after{content:'';position:absolute;left:0;right:0;height:140px;z-index:3;pointer-events:none}
+.oyat::before{top:0;background:linear-gradient(var(--bg),transparent)}
+.oyat::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.oy-in{position:relative;z-index:2;width:min(1200px,92vw);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+/* orqadagi yorug'lik va soyalar */
+.oy-light{position:absolute;inset:0;z-index:0;pointer-events:none}
+.oy-light .spot{position:absolute;right:8%;top:50%;width:900px;height:900px;transform:translate(25%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,214,150,.20),rgba(255,190,110,.08) 45%,transparent 72%);filter:blur(10px);animation:oyBreath 7s ease-in-out infinite}
+.oy-light .rays{position:absolute;right:16%;top:-20%;width:1100px;height:1100px;transform:translateX(40%);opacity:.55;
+  background:repeating-conic-gradient(from 200deg at 50% 0%,rgba(255,225,170,.0) 0deg,rgba(255,225,170,.10) 3deg,rgba(255,225,170,0) 7deg,rgba(255,225,170,0) 13deg);
+  -webkit-mask:radial-gradient(70% 80% at 50% 0%,#000 25%,transparent 70%);mask:radial-gradient(70% 80% at 50% 0%,#000 25%,transparent 70%);
+  filter:blur(6px);animation:oySway 14s ease-in-out infinite alternate;transform-origin:50% 0%}
+.oy-light .left{position:absolute;left:-10%;top:30%;width:700px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,160,255,.08),transparent 70%);animation:oyBreath 9s ease-in-out infinite reverse}
+.oy-dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.oy-dust i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:rgba(255,226,170,.8);box-shadow:0 0 8px rgba(255,210,140,.9);opacity:0;animation:oyDust linear infinite}
+@keyframes oyBreath{50%{opacity:.6;transform:translate(25%,-50%) scale(1.08)}}
+.oy-light .left{animation-name:oyBreath2}@keyframes oyBreath2{50%{opacity:.5;transform:scale(1.1)}}
+@keyframes oySway{from{transform:translateX(40%) rotate(-7deg)}to{transform:translateX(40%) rotate(7deg)}}
+@keyframes oyDust{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-85vh) translateX(30px)}}
+/* matn */
+.oy-text{text-align:center}
+.oy-kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:#c9a96a;opacity:0;transition:opacity 1.2s .2s}
+.oy-ar{font-family:'Amiri Quran','Amiri',serif;direction:rtl;font-size:clamp(44px,6.4vw,92px);line-height:1.75;margin:18px 0 0;font-weight:400}
+.oy-ar .ln{display:block}
+.oy-ar .w{display:inline-block;margin:0 .12em;opacity:0;filter:blur(14px);transform:translateY(24px) scale(.96);
+  background:linear-gradient(100deg,#b88a3c 0%,#f6e2ae 30%,#fff7df 45%,#e7c27a 60%,#a8782f 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 0 transparent;transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.oyat.on .oy-ar .w{opacity:1;filter:blur(0) drop-shadow(0 0 22px rgba(255,200,120,.28));transform:none;animation:oyShine 6s ease-in-out infinite}
+@keyframes oyShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.oy-num{font-family:'Amiri',serif;font-size:.42em;color:#c9a96a;vertical-align:middle;margin:0 .2em;opacity:.85}
+.oy-sep{width:0;height:1px;margin:26px auto 22px;background:linear-gradient(90deg,transparent,#e7c27a,transparent);transition:width 1.6s 1.6s cubic-bezier(.2,.7,.2,1)}
+.oyat.on .oy-sep{width:min(420px,70%)}
+.oy-tr,.oy-uz{opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+.oy-tr{font-family:'Amiri',serif;font-style:italic;font-size:clamp(18px,1.6vw,22px);color:#d7c7a2;letter-spacing:.02em;transition-delay:2s}
+.oy-uz{font-size:clamp(16px,1.35vw,19px);color:#cfd2e6;max-width:560px;margin:12px auto 0;line-height:1.7;transition-delay:2.4s}
+.oy-uz b{color:#f3dca6;font-weight:600}
+.oy-src{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:#7d7462}
+.oyat.on .oy-kicker{opacity:1}.oyat.on .oy-tr,.oyat.on .oy-uz{opacity:1;transform:none}
+/* rasm */
+.oy-photo{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:691/948}
+.oy-photo::before{content:'';position:absolute;left:50%;top:38%;width:120%;height:90%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,215,150,.38),rgba(255,180,100,.12) 50%,transparent 75%);filter:blur(24px);animation:oyHalo 6s ease-in-out infinite}
+.oy-photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;
+  filter:contrast(1.06) brightness(.92) drop-shadow(0 0 1px rgba(255,230,180,.9)) drop-shadow(0 0 18px rgba(255,200,130,.35)) drop-shadow(0 40px 60px rgba(0,0,0,.9));
+  -webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%);
+  opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1.8s .3s,transform 1.8s .3s cubic-bezier(.2,.7,.2,1)}
+.oyat.on .oy-photo img{opacity:1;transform:none}
+.oy-photo .floor{position:absolute;left:10%;right:10%;bottom:-2%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent);z-index:-1}
+@keyframes oyHalo{50%{opacity:.7;transform:translate(-50%,-50%) scale(1.06)}}
+@media (max-width:980px){.oy-in{grid-template-columns:1fr}.oy-photo{order:-1;width:min(320px,80%)}.oy-light .spot{right:50%;top:28%}.oy-light .rays{right:50%}}
+@media (prefers-reduced-motion:reduce){.oyat .w,.oy-photo img,.oy-tr,.oy-uz,.oy-kicker{opacity:1!important;filter:none!important;transform:none!important}}
+
 /* loyihalar 3x3 to'r */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .grid3 .banner{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px 20px;margin:0;border-radius:22px;cursor:pointer}
@@ -333,6 +388,26 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
     <div class="stat"><b data-n="100" data-s="%">0</b><span>eng yaxshi model aniqligi</span></div>
   </div>
 </div>
+
+<!-- SHARH SURASI 5–6 -->
+<section class="oyat" id="oyat" aria-label="Sharh surasi, 5–6-oyatlar">
+  <div class="oy-light"><div class="rays"></div><div class="spot"></div><div class="left"></div></div>
+  <div class="oy-dust" id="oyDust"></div>
+  <div class="oy-in">
+    <div class="oy-text">
+      <div class="oy-kicker">Sharh surasi · 5–6</div>
+      <p class="oy-ar" lang="ar">
+        <span class="ln"><span class="w">فَإِنَّ</span><span class="w">مَعَ</span><span class="w">ٱلْعُسْرِ</span><span class="w">يُسْرًا</span><span class="w oy-num">﴿٥﴾</span></span>
+        <span class="ln"><span class="w">إِنَّ</span><span class="w">مَعَ</span><span class="w">ٱلْعُسْرِ</span><span class="w">يُسْرًا</span><span class="w oy-num">﴿٦﴾</span></span>
+      </p>
+      <div class="oy-sep"></div>
+      <p class="oy-tr">Fa inna ma'al ‘usri yusrā. Inna ma'al ‘usri yusrā.</p>
+      <p class="oy-uz">Albatta, <b>qiyinchilik bilan birga yengillik</b> bordir. Albatta, <b>qiyinchilik bilan birga yengillik</b> bordir.
+        <span class="oy-src">ASH-SHARH · 94 : 5–6</span></p>
+    </div>
+    <div class="oy-photo"><img src="img/men-qora.webp" alt="Jahongir Isayev" loading="lazy"><div class="floor"></div></div>
+  </div>
+</section>
 
 <div class="marquee"><div class="track">
   <span>Python</span><span>FastAPI</span><span>Telegram Bot</span><span>Node.js</span><span>Next.js</span><span>NestJS</span><span>TypeScript</span><span>Machine Learning</span><span>NLP</span><span>Computer Vision</span><span>SQLite</span><span>PostgreSQL</span><span>Electron</span><span>Tailwind</span>
@@ -686,6 +761,16 @@ footer .i{width:14px;height:14px;color:var(--a4);vertical-align:-2px;fill:var(--
 </div>
 
 <script>
+// Sharh surasi: ko'ringanda so'zma-so'z paydo bo'lish + uchqunlar
+(function(){
+  const sec=document.getElementById('oyat'); if(!sec) return;
+  sec.querySelectorAll('.oy-ar .w').forEach((w,i)=>{ w.style.transitionDelay=(0.25+i*0.22)+'s'; w.style.animationDelay=(i*0.3)+'s'; });
+  const dust=document.getElementById('oyDust');
+  for(let i=0;i<28;i++){ const d=document.createElement('i'); d.style.left=(Math.random()*100)+'%'; const s=1+Math.random()*2.5; d.style.width=d.style.height=s+'px';
+    d.style.animationDuration=(9+Math.random()*12)+'s'; d.style.animationDelay=(-Math.random()*20)+'s'; dust.appendChild(d); }
+  new IntersectionObserver((es,o)=>{ es.forEach(e=>{ if(e.isIntersecting){ sec.classList.add('on'); o.disconnect(); } }); },{threshold:.3}).observe(sec);
+})();
+
 // yozuv animatsiyasi
 const roles=["Sun'iy intellekt dasturchisi","Full-stack dasturchi","Data Science talabasi","Telegram bot ustasi"];
 const el=document.getElementById('role');let ri=0,ci=0,del=false;
